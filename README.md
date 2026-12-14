@@ -12,13 +12,14 @@
 **Odin sacrificed an eye for knowledge. You won't have to.**
 *by pr1m4l*
 
-An Active Directory LDAP enumeration and manipulation tool. Installable as a
-system command, like `nmap`.
+An Active Directory LDAP enumeration and manipulation tool.
 
-## Install
+## Installation
 
 ```bash
-pip install -e ~/tools/odin
+git clone https://github.com/pr1m4l77/Odin.git
+cd Odin
+pip install -e .
 ```
 
 This registers `odin` as a system command via setuptools entry points.
