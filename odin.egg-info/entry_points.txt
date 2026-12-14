@@ -1,0 +1,2 @@
+[console_scripts]
+odin = odin.__main__:main

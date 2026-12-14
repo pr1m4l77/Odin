@@ -1,0 +1,16 @@
+Metadata-Version: 2.4
+Name: odin
+Version: 1.0.0
+Summary: Active Directory LDAP enumeration and manipulation tool.
+Author: pr1m4l
+Requires-Python: >=3.8
+Requires-Dist: ldap3>=2.9
+Requires-Dist: click>=8.0
+Requires-Dist: rich>=13.0
+Dynamic: author
+Dynamic: description
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
+
+Odin sacrificed an eye for knowledge. You won't have to. by pr1m4l
