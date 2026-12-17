@@ -2,7 +2,8 @@
 
 import sys
 
-from ldap3 import ALL, Server, Connection, NTLM, SIMPLE
+import ssl
+from ldap3 import ALL, Server, Connection, NTLM, SIMPLE, Tls
 from ldap3.core.exceptions import LDAPException
 from rich.console import Console
 
@@ -25,7 +26,8 @@ def get_server(host: str, use_ssl: bool = False, gc: bool = False) -> Server:
         port = GC_SSL_PORT if use_ssl else GC_PORT
     else:
         port = LDAPS_PORT if use_ssl else LDAP_PORT
-    return Server(host, port=port, use_ssl=use_ssl, get_info=ALL)
+    tls_config = Tls(validate=ssl.CERT_NONE) if use_ssl else None
+    return Server(host, port=port, use_ssl=use_ssl, tls=tls_config, get_info=ALL)
 
 
 def probe_root_dse(host: str, gc: bool = False):

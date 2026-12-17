@@ -34,7 +34,10 @@ def setpwd_cmd(host, user, password, ntlm_hash, target, newpwd, gc):
     conn = connect(host, user, password, use_ssl=True, gc=gc, ntlm_hash=ntlm_hash)
     if not conn.server.ssl:
         conn.unbind()
-        die("setpwd requires LDAPS (port 636). Connection was not established over SSL.")
+        print("[-] setpwd requires LDAPS (port 636) — Active Directory refuses password changes over plaintext LDAP.")
+        print(f"[*] Alternative: netexec smb {host} -u {user} -p {password} --password-change")
+        print(f"[*] Or use: impacket-smbpasswd -newhashes :<NT_hash> <domain>/{user}:{password}@{host}")
+        return
 
     ok = set_password(conn, target, newpwd)
     conn.unbind()
